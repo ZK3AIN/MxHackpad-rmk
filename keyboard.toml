@@ -41,6 +41,7 @@ keys = """
 MediaPlayPause
 Copy    Paste   Kc7       MediaNextTrack
 """
+encoders = [["AudioVolUp", "AudioVolDown"]]
 
 [[keymap.layer]] # layer 1
 name = "Layer_2"
@@ -48,7 +49,7 @@ keys = """
 _
 _      _       _      _
 """
-
+encoders = [["PageDown", "PageUp"]]
 
 
 [ble]
@@ -60,3 +61,41 @@ enabled = true
 
 [host]
 vial_enabled = false
+
+[[input_device.encoder]]
+pin_a = "GPIO9"
+pin_b = "GPIO46"
+
+# Whether to use the MCU's internal pull-up resistor, default to false
+internal_pullup = true
+
+# Working mode of the encoder
+# Available modes:
+# - default: resolution = 1
+# - e8h7: phase table tuned for E8H7 encoders
+# - resolution: custom resolution, requires specifying the resolution parameter
+phase = "resolution"
+
+# `resolution` represents the number of steps generated per detent.
+#
+# When your encoder datasheet lists:
+#   - detent = number of mechanical detents per full rotation
+#   - pulse  = number of full quadrature cycles (A/B cycles) per full rotation
+#
+# Then the relationship is:
+#   resolution = (pulse × 4) / detent
+# because each full quadrature cycle (pulse) produces 4 edge transitions.
+#
+# For example — in the ALPS EC11E series (https://tech.alpsalpine.com/cms.media/product_catalog_ec_01_ec11e_en_611f078659.pdf):
+#   detent = 30, pulse = 15 → resolution = (15 × 4) / 30 = 2
+resolution = 2
+
+# Or you can specify detent and pulse to calculate resolution automatically
+# resolution = { detent = 30, pulse = 15 }
+
+# Whether the direction of the rotary encoder is reversed.
+reverse = false
+
+# Debounce interval in milliseconds. Suppresses spurious events from
+# mechanical contact bounce. Defaults to 0 (disabled).
+debounce_ms = 5
